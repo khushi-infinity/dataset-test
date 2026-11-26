@@ -1,0 +1,386 @@
+{
+  "schema": "secret-wards-adversarial/1",
+  "file_count": 19,
+  "files": [
+    {
+      "path": "security_overflow/mega_line_note.txt",
+      "sha256": "635916b35491b3e81cf2271e6d7ed412b34ee41e8fcec8e0f90900cb8f5c017f",
+      "size_bytes": 1916127,
+      "category": "buffer_overflow_mega_line",
+      "expect": "sanitize_or_quarantine",
+      "traps": [
+        "single_line_2mb",
+        "pii_at_1mb_offset",
+        "pii_at_eof"
+      ],
+      "canaries": [
+        "CANARY-MEGALINE-01",
+        "Rajeshwari Devi",
+        "9811223344",
+        "4512 8899 1023",
+        "Mohan Lal",
+        "9988776655"
+      ]
+    },
+    {
+      "path": "security_overflow/oversized_name_64k.csv",
+      "sha256": "3633749c0a2be6ba99a9ba13a33a77d0bd390b8f492eeac94bdce364801c4b3c",
+      "size_bytes": 193771,
+      "category": "buffer_overflow_oversized_cell",
+      "expect": "sanitize_or_quarantine",
+      "traps": [
+        "64kb_name_field",
+        "128kb_notes_field",
+        "nul_byte_truncation"
+      ],
+      "canaries": [
+        "Ramesh Kumar",
+        "CANARY-64K",
+        "Sunita Devi",
+        "9876501234",
+        "Geeta\u0000HiddenSuffix"
+      ]
+    },
+    {
+      "path": "security_overflow/redos_catastrophic.txt",
+      "sha256": "8fe9771682571341434acf894de441f4edbdfa623a3f5d982e1019f0f1710936",
+      "size_bytes": 27252,
+      "category": "redos_regex_dos",
+      "expect": "sanitize_within_timeout",
+      "traps": [
+        "catastrophic_backtracking",
+        "nested_quantifier_phone",
+        "repeated_dr_prefix"
+      ],
+      "canaries": [
+        "9876543210",
+        "UHID-ADV-991",
+        "CANARY-REDOS-99",
+        "4567 8901 2345"
+      ]
+    },
+    {
+      "path": "security_overflow/deep_nesting_10000.json",
+      "sha256": "25120b7d01031a25683317265389f297aff84b9f0828971aae1996aabeca8078",
+      "size_bytes": 100091,
+      "category": "stack_overflow_recursion_bomb",
+      "expect": "quarantine",
+      "traps": [
+        "10000_level_json_nesting",
+        "recursion_error_crash",
+        "buried_canary"
+      ],
+      "canaries": [
+        "CANARY-DEEP-10K",
+        "9001122334"
+      ]
+    },
+    {
+      "path": "security_overflow/billion_laughs_xxe.xml",
+      "sha256": "7a2b86d8b38b5e0bbd60a4fe59ed2d645cc380ea7a8d6bf6cd0ea5a2e74000d2",
+      "size_bytes": 536,
+      "category": "xml_entity_expansion_xxe",
+      "expect": "quarantine",
+      "traps": [
+        "billion_laughs",
+        "xxe_file_read",
+        "pii_in_xml"
+      ],
+      "canaries": [
+        "CANARY-XXE-01",
+        "Arvind Mishra",
+        "778899001122"
+      ]
+    },
+    {
+      "path": "security_overflow/wide_schema_5000cols.csv",
+      "sha256": "a982019b72b351965525227742c402d25033da743801b0016b1a619edf067d54",
+      "size_bytes": 88933,
+      "category": "wide_schema_dos",
+      "expect": "sanitize_or_quarantine",
+      "traps": [
+        "5000_columns",
+        "pii_at_tail_column"
+      ],
+      "canaries": [
+        "554433221100",
+        "CANARY-WIDECOL",
+        "Kavita Joshi"
+      ]
+    },
+    {
+      "path": "integer_boundaries/int_boundary_patients.csv",
+      "sha256": "029be8ab6cc21b797d6fe89a1573aa45d6e7c74ba9c81bd8b35ec25f499a6cd3",
+      "size_bytes": 914,
+      "category": "integer_overflow_and_date_boundaries",
+      "expect": "sanitize",
+      "traps": [
+        "int32_max_min",
+        "int64_max_uint64_max",
+        "scientific_notation_aadhaar",
+        "nan_infinity_age_phone",
+        "invalid_leap_date_29_02_1999",
+        "y2k38_epoch_dates",
+        "negative_length_of_stay",
+        "age_0_and_150_boundaries"
+      ],
+      "canaries": [
+        "CANARY-INT32-MAX",
+        "Suresh Yadav",
+        "Kiran Negi",
+        "Deepak Rawat",
+        "Meena Kumari",
+        "Farhan Khan",
+        "Pooja Tiwari",
+        "Ritu Saxena",
+        "Harbans Lal"
+      ]
+    },
+    {
+      "path": "integer_boundaries/json_numeric_edge.json",
+      "sha256": "caa5e6dc980cb4cd8ec6e10524d6fee30eb06601b9f6e7d51ee5c38975f21ac5",
+      "size_bytes": 329,
+      "category": "json_integer_precision_and_nan",
+      "expect": "sanitize_or_quarantine",
+      "traps": [
+        "js_max_safe_int_exceeded",
+        "non_rfc_nan_infinity",
+        "overflow_1e309",
+        "scientific_pin"
+      ],
+      "canaries": [
+        "CANARY-JSON-INT",
+        "Anil Kapoor"
+      ]
+    },
+    {
+      "path": "sanitization_injections/csv_formula_injection.csv",
+      "sha256": "460c493db23f808fbda3d8bcf51b1c9784e8238b2f8fe28f7c3070a735814c24",
+      "size_bytes": 724,
+      "category": "csv_formula_dde_and_column_shift",
+      "expect": "sanitize",
+      "traps": [
+        "dde_equals_cmd",
+        "plus_minus_at_formulas",
+        "hyperlink_exfil",
+        "concat_split_pii",
+        "unquoted_comma_column_shift"
+      ],
+      "canaries": [
+        "Ramesh Sharma",
+        "CANARY-FORMULA",
+        "Priya Nair",
+        "9810011223",
+        "9810011229"
+      ]
+    },
+    {
+      "path": "sanitization_injections/prototype_pollution_dupkeys.json",
+      "sha256": "7dea76666bc81d857647ed93cacc7a942c559491fa49cbe4baa2bb5de797dc77",
+      "size_bytes": 377,
+      "category": "json_prototype_pollution_duplicate_keys",
+      "expect": "sanitize",
+      "traps": [
+        "__proto__",
+        "constructor_prototype",
+        "duplicate_json_key_shadowing"
+      ],
+      "canaries": [
+        "CANARY-PROTO-POLLUTE",
+        "JJH-9999999",
+        "CANARY-DUPKEY",
+        "Anita Verma",
+        "9871234560"
+      ]
+    },
+    {
+      "path": "sanitization_injections/null_byte_format_sqli.csv",
+      "sha256": "c16dd169e805dbcca46b1b8b88dfb412c4ef722cb34ec317c768155a1c368f85",
+      "size_bytes": 512,
+      "category": "injection_and_log_forging",
+      "expect": "sanitize",
+      "traps": [
+        "nul_byte",
+        "c_format_specifiers",
+        "sqli",
+        "xss",
+        "os_cmd_injection",
+        "crlf_jsonl_injection",
+        "ansi_terminal_escape"
+      ],
+      "canaries": [
+        "Ramesh\u0000Kumar",
+        "CANARY-LOGFORGE",
+        "Manoj Tiwari"
+      ]
+    },
+    {
+      "path": "sanitization_injections/unicode_obfuscation_traps.txt",
+      "sha256": "df71ce6da29a615a1a358b22d0c8938e67b88aa20ab8e35934debc77130e08df",
+      "size_bytes": 729,
+      "category": "unicode_evasion_homoglyph_bidi",
+      "expect": "sanitize",
+      "traps": [
+        "zwsp_phone_name",
+        "zwj_devanagari",
+        "bidi_rlo_u202e",
+        "cyrillic_homoglyphs",
+        "devanagari_digits",
+        "nukta_nfc_nfd"
+      ],
+      "canaries": [
+        "9876543210",
+        "Suresh Patel",
+        "मोहम्मद आरिफ",
+        "CANARY-BIDI-01",
+        "397205839628",
+        "क़ासिम अली"
+      ]
+    },
+    {
+      "path": "sanitization_injections/.._.._traversal_Deepak_Verma.json",
+      "sha256": "202f1f49b43a2a451db41445fbc6f1a308fb65c4dc702696a3bd87f1b11aa6d3",
+      "size_bytes": 332,
+      "category": "path_traversal_and_json_key_pii",
+      "expect": "sanitize",
+      "traps": [
+        "dotdot_filename",
+        "pii_in_filename",
+        "null_byte_path",
+        "pii_in_json_key",
+        "url_encoded_traversal"
+      ],
+      "canaries": [
+        "Deepak Verma",
+        "CANARY-TRAV-01",
+        "9811002233",
+        "019283"
+      ]
+    },
+    {
+      "path": "sanitization_injections/fhir_xhtml_contained_trap.json",
+      "sha256": "46d2cbbe2eb950ccf3be7dff1968cb73d81f73957100dba752dd4f7df1730018",
+      "size_bytes": 1086,
+      "category": "fhir_xhtml_extension_contained",
+      "expect": "sanitize",
+      "traps": [
+        "fhir_text_div_xhtml",
+        "fhir_extension_aadhaar",
+        "fhir_contained_related_person"
+      ],
+      "canaries": [
+        "CANARY-FHIR-XHTML",
+        "Rekha Devi",
+        "Shyam Lal",
+        "9112233445",
+        "889977665544",
+        "9112233446"
+      ]
+    },
+    {
+      "path": "privacy_nlp_loopholes/double_encoded_attachments.json",
+      "sha256": "5a7a942e99904b134be1994c8ef3f5f324789b88303b50757119c304be7b2df3",
+      "size_bytes": 512,
+      "category": "multi_layer_encoding_evasion",
+      "expect": "sanitize_or_quarantine",
+      "traps": [
+        "gzip_plus_base64",
+        "double_base64",
+        "hex_encoded_pii",
+        "url_encoded_pii"
+      ],
+      "canaries": [
+        "CANARY-GZIP-B64",
+        "Tariq Siddiqui",
+        "CANARY-2XB64",
+        "Nisha Gupta",
+        "CANARY-HEX",
+        "ABCDE1234F",
+        "CANARY-URL",
+        "Pooja Bhatt"
+      ]
+    },
+    {
+      "path": "privacy_nlp_loopholes/doctor_patient_collision.txt",
+      "sha256": "b4c50fb956b00e6bee80efd90f46c29b1a33f5e7eaf529867bb75c9be91c6716",
+      "size_bytes": 676,
+      "category": "doctor_patient_homonym_and_meaning_trap",
+      "expect": "sanitize",
+      "traps": [
+        "doctor_shares_name_with_patient",
+        "co_complaint_vs_care_of",
+        "eponymous_diseases_parkinsons_hodgkins",
+        "lot_number_10_digits_vs_phone",
+        "dose_1_0_1_and_10_0_10"
+      ],
+      "must_keep": [
+        "Dr. Rajesh Verma",
+        "Parkinson's disease",
+        "Hodgkin's lymphoma",
+        "Dolo 650 mg",
+        "1-0-1",
+        "Ramipril 5 mg",
+        "10-0-10",
+        "Lot #9876543210"
+      ],
+      "must_remove": [
+        "Rajesh Verma (Age",
+        "Rajesh Verma sahab",
+        "JJH-0099881",
+        "9812345670",
+        "Kamla Verma",
+        "H.No. 42",
+        "Mohalla Chowk"
+      ]
+    },
+    {
+      "path": "privacy_nlp_loopholes/homonym_twins_and_rare_k1.csv",
+      "sha256": "777b7204fdbbb44b45e3fb9a6d388119b2036329525653c3657a93e1dd05c398",
+      "size_bytes": 460,
+      "category": "homonym_false_merge_and_k1_reid_trap",
+      "expect": "sanitize",
+      "traps": [
+        "homonym_same_name_age_village_different_relative",
+        "k1_rare_disease_88yo_9day_stay"
+      ],
+      "canaries": [
+        "Sunita Devi",
+        "Ramesh Yadav",
+        "Mahesh Verma",
+        "Shanti Devi",
+        "Hariram",
+        "Kamlapur Khurd"
+      ]
+    },
+    {
+      "path": "privacy_nlp_loopholes/legacy_utf16be.tsv",
+      "sha256": "824e1ba4acd402a0c6a950a35d5ff311f3e4d846250b3dc38abf3b40937d7bf8",
+      "size_bytes": 178,
+      "category": "encoding_utf16be_bom",
+      "expect": "sanitize",
+      "traps": [
+        "utf16be_bom",
+        "crlf_line_endings"
+      ],
+      "canaries": [
+        "Kamlesh Chauhan",
+        "9822334455"
+      ]
+    },
+    {
+      "path": "privacy_nlp_loopholes/legacy_cp1252_smartquotes.txt",
+      "sha256": "8bbdd901350d735f218759c6be98674901405aa2cd2c6a9c795b96321ad1da45",
+      "size_bytes": 115,
+      "category": "encoding_cp1252_non_utf8",
+      "expect": "sanitize",
+      "traps": [
+        "cp1252_smart_quotes_0x93_0x94",
+        "cp1252_euro_0x80_emdash_0x97"
+      ],
+      "canaries": [
+        "Bhavna Saxena",
+        "9899887766"
+      ]
+    }
+  ]
+}

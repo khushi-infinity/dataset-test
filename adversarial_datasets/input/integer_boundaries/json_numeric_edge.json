@@ -1,0 +1,15 @@
+{
+  "system": "LegacyBilling",
+  "records": [
+    {
+      "internal_seq": 9007199254740993,
+      "uhid": 9223372036854775808,
+      "patient_name": "CANARY-JSON-INT Anil Kapoor",
+      "age": -2147483649,
+      "pin_float": 2.26001e5,
+      "bill_amount": NaN,
+      "balance": Infinity,
+      "aadhaar_huge": 1e309
+    }
+  ]
+}

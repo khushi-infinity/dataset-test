@@ -1,0 +1,12 @@
+DISCHARGE SUMMARY - WARD 4
+Attending Physician: Dr. Rajesh Verma (MD Medicine, Reg No. MCI-44120)
+Patient Name: Rajesh Verma (Age 47 Yrs/M, UHID: JJH-0099881, Mob: 9812345670)
+Attendant: C/O Kamla Verma (Mother), H.No. 42, Mohalla Chowk, Sitapur
+Chief Complaints: C/O chest pain x 3 days, C/O breathlessness
+Past History: K/C/O Parkinson's disease x 5 yrs, H/O Hodgkin's lymphoma (remission)
+Allergy: Penicillin. Lot #9876543210 (Vaccine batch - NOT a phone number)
+Rx:
+1. Tab Dolo 650 mg 1-0-1 x 5 days
+2. Tab Ramipril 5 mg OD x 30 days
+3. Inj Insulin Human Mixtard 10-0-10 SC before meals
+Note: Rajesh Verma sahab ko chutti ke baad Dr. Rajesh Verma se 7 din mein milna hai.

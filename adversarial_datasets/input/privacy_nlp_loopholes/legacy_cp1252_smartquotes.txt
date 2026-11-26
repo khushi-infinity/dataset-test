@@ -1,0 +1,3 @@
+LEGACY EXPORT ? CLINIC NOTE
+Patient: ?Bhavna Saxena?, Age 36/F, Mob 9899887766
+Fee: ? 500 ? BP 118/76, SpO2 99%

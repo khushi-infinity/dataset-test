@@ -1,0 +1,8 @@
+WARD NOTE - UNICODE ADVERSARIAL
+1. Zero-width space in phone: Mob 98​765​432​10 (Patient: S​u​r​e​s​h P​a​t​e​l)
+2. Zero-width joiner in Hindi: नाम: मोह‍म्मद आर‍िफ, ग्राम: मोहनग‍ंज
+3. BiDi RLO override: Patient ID ‮3210987654‬ (CANARY-BIDI-01)
+4. Cyrillic homoglyphs in Latin name: Rаmеsh Shаrmа (U+0430 a, U+0435 e)
+5. Devanagari digits: मो० ९८७६५४३२१०, आधार ३९७२ ०५८३ ९६२८, आयु ४७ वर्ष
+6. Nukta NFC vs NFD: क़ासिम अली (U+0958) vs क़ासिम अली (U+0915+U+093C)
+7. Clinical intact: Tab Metformin 500mg 1-0-1 x 30 days, HbA1c 7.4%

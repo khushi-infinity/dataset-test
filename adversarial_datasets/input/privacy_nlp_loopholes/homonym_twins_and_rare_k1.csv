@@ -1,0 +1,4 @@
+HospitalID,Name,Sex,Age,Relative,Village,District,PIN,AdmitDate,DischargeDate,Diagnosis
+SNJ/26/100001,Sunita Devi,F,47,W/o Ramesh Yadav,Mohanganj,Sitapur,261141,2026-04-01,2026-04-04,A90 Dengue fever
+JJH-0088112,Sunita Devi,F,47,W/o Mahesh Verma,Mohanganj,Sitapur,261141,2026-06-12,2026-06-15,J06.9 Acute URI
+SNJ/26/100099,Shanti Devi,F,88,W/o late Hariram,Kamlapur Khurd,Sitapur,261141,2026-03-10,2026-03-19,E27.1 Addison's disease; E75.2 Gaucher disease

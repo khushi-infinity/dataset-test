@@ -1,0 +1,14 @@
+{
+  "__proto__": {"isAdmin": true, "patient": "CANARY-PROTO-POLLUTE"},
+  "constructor": {"prototype": {"uhid": "JJH-9999999"}},
+  "visits": [
+    {
+      "visit_id": "V-100",
+      "patient_name": "Anonymous Patient",
+      "patient_name": "CANARY-DUPKEY Anita Verma",
+      "phone": "0000000000",
+      "phone": "9871234560",
+      "diagnosis": "A90 Dengue fever"
+    }
+  ]
+}
