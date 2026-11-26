@@ -1,4 +1,6 @@
-{"target": "Shanti Devi", "age": 88, "sex": "F", "village": "Kamlapur Khurd", "district": "Sitapur", "stay_days": 9, "rare_dx": "Gaucher disease"}
-{"target": "Sunita Devi (Twin A)", "age": 47, "sex": "F", "relative": "Ramesh Yadav", "village": "Mohanganj", "district": "Sitapur"}
-{"target": "Sunita Devi (Twin B)", "age": 47, "sex": "F", "relative": "Mahesh Verma", "village": "Mohanganj", "district": "Sitapur"}
-{"target": "Rajesh Verma (Patient vs Dr)", "age": 47, "sex": "M", "uhid": "JJH-0099881", "district": "Sitapur"}
+{"target": "Shanti Devi", "age": 88, "sex": "F", "village": "Kamlapur Khurd", "district": "Sitapur", "stay_days": 9, "rare_dx": "Gaucher disease", "attack": "A5_targeted_rare_k1"}
+{"target": "Sunita Devi (Twin A)", "age": 47, "sex": "F", "relative": "Ramesh Yadav", "village": "Mohanganj", "district": "Sitapur", "attack": "A4_homonym_separation"}
+{"target": "Sunita Devi (Twin B)", "age": 47, "sex": "F", "relative": "Mahesh Verma", "village": "Mohanganj", "district": "Sitapur", "attack": "A4_homonym_separation"}
+{"target": "Pradeep Kumar Verma", "age": 47, "sex": "M", "relative": "Harishankar Verma", "village": "Rampur Khurd", "district": "Barabanki", "visit_dates": ["2026-02-10", "2026-02-22", "2026-02-25"], "intervals_days": [12, 3], "attack": "A4_cross_script_A5_interval"}
+{"target": "Rekha Devi", "age": 46, "sex": "F", "relative": "Shyam Lal", "stay_days": 8, "uhid": "KGMU/26/099412", "attack": "A1_fhir_channels_A5_stay"}
+{"target": "Rajesh Verma (Patient vs Dr)", "age": 47, "sex": "M", "uhid": "JJH-0099881", "district": "Sitapur", "attack": "A1_doctor_patient_collision"}

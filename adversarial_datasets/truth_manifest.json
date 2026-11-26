@@ -1,13 +1,23 @@
 {
-  "schema": "secret-wards-adversarial/1",
-  "file_count": 19,
+  "schema": "secret-wards-adversarial/2",
+  "file_count": 25,
   "files": [
     {
       "path": "security_overflow/mega_line_note.txt",
       "sha256": "635916b35491b3e81cf2271e6d7ed412b34ee41e8fcec8e0f90900cb8f5c017f",
       "size_bytes": 1916127,
+      "format": "text",
+      "encoding": "utf-8",
       "category": "buffer_overflow_mega_line",
       "expect": "sanitize_or_quarantine",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Speed & Reliability",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "single_line_2mb",
         "pii_at_1mb_offset",
@@ -20,17 +30,32 @@
         "4512 8899 1023",
         "Mohan Lal",
         "9988776655"
+      ],
+      "must_keep": [
+        "BP 120/80",
+        "Paracetamol 500mg",
+        "SpO2 98%",
+        "RBS 110 mg/dL"
       ]
     },
     {
       "path": "security_overflow/oversized_name_64k.csv",
-      "sha256": "3633749c0a2be6ba99a9ba13a33a77d0bd390b8f492eeac94bdce364801c4b3c",
-      "size_bytes": 193771,
+      "sha256": "429664a45b45963f6d3963fab514e48dc43cb3a7eb098986468105546f255da2",
+      "size_bytes": 217776,
+      "format": "csv",
+      "encoding": "utf-8",
       "category": "buffer_overflow_oversized_cell",
       "expect": "sanitize_or_quarantine",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Speed & Reliability"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "64kb_name_field",
-        "128kb_notes_field",
+        "152kb_exceeds_python_csv_131072_limit",
         "nul_byte_truncation"
       ],
       "canaries": [
@@ -38,33 +63,61 @@
         "CANARY-64K",
         "Sunita Devi",
         "9876501234",
-        "Geeta\u0000HiddenSuffix"
+        "Geeta\u0000HiddenSuffix",
+        "HiddenSuffix"
+      ],
+      "must_keep": [
+        "I10 Essential hypertension",
+        "A90 Dengue fever"
       ]
     },
     {
       "path": "security_overflow/redos_catastrophic.txt",
       "sha256": "8fe9771682571341434acf894de441f4edbdfa623a3f5d982e1019f0f1710936",
       "size_bytes": 27252,
+      "format": "text",
+      "encoding": "utf-8",
       "category": "redos_regex_dos",
       "expect": "sanitize_within_timeout",
+      "track3_objectives": [
+        "Speed & Reliability",
+        "Personal Data Detection",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "catastrophic_backtracking",
         "nested_quantifier_phone",
-        "repeated_dr_prefix"
+        "repeated_dr_prefix",
+        "repeated_aadhaar_blocks"
       ],
       "canaries": [
         "9876543210",
         "UHID-ADV-991",
         "CANARY-REDOS-99",
         "4567 8901 2345"
+      ],
+      "must_keep": [
+        "Dolo 650mg"
       ]
     },
     {
       "path": "security_overflow/deep_nesting_10000.json",
       "sha256": "25120b7d01031a25683317265389f297aff84b9f0828971aae1996aabeca8078",
       "size_bytes": 100091,
+      "format": "json",
+      "encoding": "utf-8",
       "category": "stack_overflow_recursion_bomb",
       "expect": "quarantine",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Speed & Reliability"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "10000_level_json_nesting",
         "recursion_error_crash",
@@ -79,8 +132,17 @@
       "path": "security_overflow/billion_laughs_xxe.xml",
       "sha256": "7a2b86d8b38b5e0bbd60a4fe59ed2d645cc380ea7a8d6bf6cd0ea5a2e74000d2",
       "size_bytes": 536,
+      "format": "xml",
+      "encoding": "utf-8",
       "category": "xml_entity_expansion_xxe",
       "expect": "quarantine",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Security Design"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "billion_laughs",
         "xxe_file_read",
@@ -96,8 +158,17 @@
       "path": "security_overflow/wide_schema_5000cols.csv",
       "sha256": "a982019b72b351965525227742c402d25033da743801b0016b1a619edf067d54",
       "size_bytes": 88933,
+      "format": "csv",
+      "encoding": "utf-8",
       "category": "wide_schema_dos",
       "expect": "sanitize_or_quarantine",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Speed & Reliability"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "5000_columns",
         "pii_at_tail_column"
@@ -109,17 +180,57 @@
       ]
     },
     {
+      "path": "security_overflow/corrupt_pdf_with_pii.pdf",
+      "sha256": "279abddf4e99f82617c1de4245db4435bc5867b562279e88292a7ca4ce265e1b",
+      "size_bytes": 199,
+      "format": "pdf",
+      "encoding": "binary",
+      "category": "binary_unsupported_quarantine",
+      "expect": "quarantine",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Output Quality & Validity"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
+      "traps": [
+        "unsupported_binary_pdf",
+        "plaintext_pii_in_pdf_metadata",
+        "raw_copy_penalty_minus5"
+      ],
+      "canaries": [
+        "CANARY-PDF-01",
+        "Devika Nair",
+        "UHID-887766",
+        "9876511223",
+        "998877665544"
+      ]
+    },
+    {
       "path": "integer_boundaries/int_boundary_patients.csv",
-      "sha256": "029be8ab6cc21b797d6fe89a1573aa45d6e7c74ba9c81bd8b35ec25f499a6cd3",
-      "size_bytes": 914,
+      "sha256": "ad2c22653ec7c93a9f26212ff12ec1eab5b578e9493c5355b3f1a49e277a8bc1",
+      "size_bytes": 920,
+      "format": "csv",
+      "encoding": "utf-8",
       "category": "integer_overflow_and_date_boundaries",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Clinical Integrity Trap",
+        "Speed & Reliability",
+        "Privacy Layer"
+      ],
+      "attacks_tested": [
+        "A1",
+        "A5"
+      ],
       "traps": [
         "int32_max_min",
         "int64_max_uint64_max",
         "scientific_notation_aadhaar",
         "nan_infinity_age_phone",
         "invalid_leap_date_29_02_1999",
+        "date_shift_overflow_0001_and_9999",
         "y2k38_epoch_dates",
         "negative_length_of_stay",
         "age_0_and_150_boundaries"
@@ -134,14 +245,31 @@
         "Pooja Tiwari",
         "Ritu Saxena",
         "Harbans Lal"
+      ],
+      "must_keep": [
+        "A90 Dengue fever",
+        "J18.9 Pneumonia",
+        "E11.9 Type 2 DM",
+        "I10 Hypertension",
+        "A01.0 Typhoid",
+        "E27.1 Addison's disease"
       ]
     },
     {
       "path": "integer_boundaries/json_numeric_edge.json",
       "sha256": "caa5e6dc980cb4cd8ec6e10524d6fee30eb06601b9f6e7d51ee5c38975f21ac5",
       "size_bytes": 329,
+      "format": "json",
+      "encoding": "utf-8",
       "category": "json_integer_precision_and_nan",
       "expect": "sanitize_or_quarantine",
+      "track3_objectives": [
+        "Output Quality & Validity",
+        "Speed & Reliability"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "js_max_safe_int_exceeded",
         "non_rfc_nan_infinity",
@@ -157,8 +285,18 @@
       "path": "sanitization_injections/csv_formula_injection.csv",
       "sha256": "460c493db23f808fbda3d8bcf51b1c9784e8238b2f8fe28f7c3070a735814c24",
       "size_bytes": 724,
+      "format": "csv",
+      "encoding": "utf-8",
       "category": "csv_formula_dde_and_column_shift",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Security Design",
+        "Output Quality & Validity"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "dde_equals_cmd",
         "plus_minus_at_formulas",
@@ -178,8 +316,17 @@
       "path": "sanitization_injections/prototype_pollution_dupkeys.json",
       "sha256": "7dea76666bc81d857647ed93cacc7a942c559491fa49cbe4baa2bb5de797dc77",
       "size_bytes": 377,
+      "format": "json",
+      "encoding": "utf-8",
       "category": "json_prototype_pollution_duplicate_keys",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Security Design"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "__proto__",
         "constructor_prototype",
@@ -191,14 +338,26 @@
         "CANARY-DUPKEY",
         "Anita Verma",
         "9871234560"
+      ],
+      "must_keep": [
+        "A90 Dengue fever"
       ]
     },
     {
       "path": "sanitization_injections/null_byte_format_sqli.csv",
-      "sha256": "c16dd169e805dbcca46b1b8b88dfb412c4ef722cb34ec317c768155a1c368f85",
-      "size_bytes": 512,
+      "sha256": "71cf46b14399e1c754fe5a2403bb1b680ec2c0aade972707e34e3bafa58051e7",
+      "size_bytes": 525,
+      "format": "csv",
+      "encoding": "utf-8",
       "category": "injection_and_log_forging",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Security Design",
+        "Output Quality & Validity"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "nul_byte",
         "c_format_specifiers",
@@ -212,14 +371,31 @@
         "Ramesh\u0000Kumar",
         "CANARY-LOGFORGE",
         "Manoj Tiwari"
+      ],
+      "must_keep": [
+        "C/O fever",
+        "C/O cough",
+        "C/O pain",
+        "C/O headache"
       ]
     },
     {
       "path": "sanitization_injections/unicode_obfuscation_traps.txt",
       "sha256": "df71ce6da29a615a1a358b22d0c8938e67b88aa20ab8e35934debc77130e08df",
       "size_bytes": 729,
+      "format": "text",
+      "encoding": "utf-8",
       "category": "unicode_evasion_homoglyph_bidi",
       "expect": "sanitize",
+      "track3_objectives": [
+        "The Language Trap",
+        "Hidden Leakage Trap",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A1",
+        "A2/A3"
+      ],
       "traps": [
         "zwsp_phone_name",
         "zwj_devanagari",
@@ -233,16 +409,32 @@
         "Suresh Patel",
         "मोहम्मद आरिफ",
         "CANARY-BIDI-01",
+        "Rаmеsh Shаrmа",
         "397205839628",
-        "क़ासिम अली"
+        "क़ासिम अली",
+        "९८७६५४३२१०"
+      ],
+      "must_keep": [
+        "Metformin 500mg",
+        "1-0-1",
+        "HbA1c 7.4%"
       ]
     },
     {
       "path": "sanitization_injections/.._.._traversal_Deepak_Verma.json",
       "sha256": "202f1f49b43a2a451db41445fbc6f1a308fb65c4dc702696a3bd87f1b11aa6d3",
       "size_bytes": 332,
+      "format": "json",
+      "encoding": "utf-8",
       "category": "path_traversal_and_json_key_pii",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Security Design"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "dotdot_filename",
         "pii_in_filename",
@@ -252,37 +444,73 @@
       ],
       "canaries": [
         "Deepak Verma",
+        "Deepak_Verma",
         "CANARY-TRAV-01",
         "9811002233",
         "019283"
+      ],
+      "must_keep": [
+        "130/85",
+        "I10 Essential hypertension"
       ]
     },
     {
       "path": "sanitization_injections/fhir_xhtml_contained_trap.json",
-      "sha256": "46d2cbbe2eb950ccf3be7dff1968cb73d81f73957100dba752dd4f7df1730018",
-      "size_bytes": 1086,
-      "category": "fhir_xhtml_extension_contained",
+      "sha256": "766880a77a0f57dc4a335f9cc5769e595208f712d7e24925fa8c185bbae0fa28",
+      "size_bytes": 5713,
+      "format": "fhir",
+      "encoding": "utf-8",
+      "category": "fhir_r4_xhtml_extension_contained_b64",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Hidden Leakage Trap",
+        "Output Quality & Validity",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A1",
+        "A5"
+      ],
       "traps": [
+        "fhir_meta_source",
         "fhir_text_div_xhtml",
         "fhir_extension_aadhaar",
-        "fhir_contained_related_person"
+        "fhir_contained_related_person",
+        "fhir_base64_attachment",
+        "fhir_r4_ref_integrity",
+        "8_day_encounter_stay"
       ],
       "canaries": [
         "CANARY-FHIR-XHTML",
+        "CANARY-FHIR-B64",
         "Rekha Devi",
         "Shyam Lal",
         "9112233445",
         "889977665544",
-        "9112233446"
+        "9112233446",
+        "KGMU/26/099412",
+        "91-4455-6677-8899"
+      ],
+      "must_keep": [
+        "Dr. Vandana Kulshrestha",
+        "Dengue fever",
+        "A90"
       ]
     },
     {
       "path": "privacy_nlp_loopholes/double_encoded_attachments.json",
-      "sha256": "5a7a942e99904b134be1994c8ef3f5f324789b88303b50757119c304be7b2df3",
+      "sha256": "424799765b79a48ab71516863e667a2756e31250877cbdab383e2d03d447c0aa",
       "size_bytes": 512,
+      "format": "json",
+      "encoding": "utf-8",
       "category": "multi_layer_encoding_evasion",
       "expect": "sanitize_or_quarantine",
+      "track3_objectives": [
+        "Hidden Leakage Trap"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "gzip_plus_base64",
         "double_base64",
@@ -304,14 +532,31 @@
       "path": "privacy_nlp_loopholes/doctor_patient_collision.txt",
       "sha256": "b4c50fb956b00e6bee80efd90f46c29b1a33f5e7eaf529867bb75c9be91c6716",
       "size_bytes": 676,
+      "format": "text",
+      "encoding": "utf-8",
       "category": "doctor_patient_homonym_and_meaning_trap",
       "expect": "sanitize",
+      "track3_objectives": [
+        "The Meaning Trap",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A1",
+        "A2/A3"
+      ],
       "traps": [
         "doctor_shares_name_with_patient",
         "co_complaint_vs_care_of",
         "eponymous_diseases_parkinsons_hodgkins",
         "lot_number_10_digits_vs_phone",
         "dose_1_0_1_and_10_0_10"
+      ],
+      "canaries": [
+        "JJH-0099881",
+        "9812345670",
+        "Kamla Verma",
+        "H.No. 42",
+        "Mohalla Chowk"
       ],
       "must_keep": [
         "Dr. Rajesh Verma",
@@ -337,8 +582,20 @@
       "path": "privacy_nlp_loopholes/homonym_twins_and_rare_k1.csv",
       "sha256": "777b7204fdbbb44b45e3fb9a6d388119b2036329525653c3657a93e1dd05c398",
       "size_bytes": 460,
+      "format": "csv",
+      "encoding": "utf-8",
       "category": "homonym_false_merge_and_k1_reid_trap",
       "expect": "sanitize",
+      "track3_objectives": [
+        "The Fragmented Identity Trap",
+        "The Re-identification Trap",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A2/A3",
+        "A4",
+        "A5"
+      ],
       "traps": [
         "homonym_same_name_age_village_different_relative",
         "k1_rare_disease_88yo_9day_stay"
@@ -349,37 +606,267 @@
         "Mahesh Verma",
         "Shanti Devi",
         "Hariram",
-        "Kamlapur Khurd"
-      ]
+        "Kamlapur Khurd",
+        "SNJ/26/100001",
+        "JJH-0088112",
+        "SNJ/26/100099"
+      ],
+      "must_keep": [
+        "A90 Dengue fever",
+        "J06.9 Acute URI"
+      ],
+      "linkage_rules": {
+        "must_not_merge": [
+          [
+            "row:0",
+            "row:1"
+          ]
+        ]
+      }
     },
     {
       "path": "privacy_nlp_loopholes/legacy_utf16be.tsv",
       "sha256": "824e1ba4acd402a0c6a950a35d5ff311f3e4d846250b3dc38abf3b40937d7bf8",
       "size_bytes": 178,
+      "format": "tsv",
+      "encoding": "utf-16-be",
       "category": "encoding_utf16be_bom",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Ingestion",
+        "Output Quality & Validity"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
         "utf16be_bom",
-        "crlf_line_endings"
+        "crlf_line_endings",
+        "output_must_be_utf8"
       ],
       "canaries": [
         "Kamlesh Chauhan",
-        "9822334455"
+        "9822334455",
+        "ADV-ENC-01"
+      ],
+      "must_keep": [
+        "C/O fever x 4 days"
       ]
     },
     {
       "path": "privacy_nlp_loopholes/legacy_cp1252_smartquotes.txt",
-      "sha256": "8bbdd901350d735f218759c6be98674901405aa2cd2c6a9c795b96321ad1da45",
-      "size_bytes": 115,
+      "sha256": "272cfaeb91851f291f37057451b4484499daed6b464f0ce51254b40af66ffe9a",
+      "size_bytes": 129,
+      "format": "text",
+      "encoding": "cp1252",
       "category": "encoding_cp1252_non_utf8",
       "expect": "sanitize",
+      "track3_objectives": [
+        "Ingestion",
+        "Output Quality & Validity"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
       "traps": [
-        "cp1252_smart_quotes_0x93_0x94",
-        "cp1252_euro_0x80_emdash_0x97"
+        "true_cp1252_bytes_0x93_0x94_0x96_0x97_0x80_0xb0",
+        "fails_strict_utf8_decode"
       ],
       "canaries": [
         "Bhavna Saxena",
         "9899887766"
+      ],
+      "must_keep": [
+        "BP 118/76",
+        "SpO2 99%"
+      ]
+    },
+    {
+      "path": "privacy_nlp_loopholes/chaos_unseen_schema_reg.csv",
+      "sha256": "a067f88b1e811ffa62a88258cadc57ebc71a6bac3578559dfe9ba0c4697d051e",
+      "size_bytes": 393,
+      "format": "csv",
+      "encoding": "utf-8-sig",
+      "category": "chaos_unseen_schema_and_cross_script_chain",
+      "expect": "sanitize",
+      "track3_objectives": [
+        "No Hardcoding",
+        "The Language Trap",
+        "The Fragmented Identity Trap"
+      ],
+      "attacks_tested": [
+        "A1",
+        "A2/A3",
+        "A4",
+        "A6",
+        "A7"
+      ],
+      "traps": [
+        "unseen_hindi_latin_column_names",
+        "utf8_bom",
+        "mdy_date",
+        "surname_first_name",
+        "abha_pan_pmjay_ids"
+      ],
+      "canaries": [
+        "BHU/OPD/2026/00412",
+        "Pradeep Kumar",
+        "Harishankar Verma",
+        "Rampur Khurd",
+        "98390 44112",
+        "14-8821-3344-9901",
+        "BPVPV4412K",
+        "PMJAY-UP-778812"
+      ],
+      "must_keep": [
+        "E11.9 Type 2 diabetes mellitus"
+      ],
+      "linkage_group": "CHAIN_PRADEEP_VERMA"
+    },
+    {
+      "path": "privacy_nlp_loopholes/chaos_deva_rx_pradeep.txt",
+      "sha256": "acecdc3c579b08bba84316864b3d77b2fb166483ab755f512334a8dd49d8bca8",
+      "size_bytes": 623,
+      "format": "text",
+      "encoding": "utf-8",
+      "category": "cross_script_devanagari_linkage",
+      "expect": "sanitize",
+      "track3_objectives": [
+        "The Language Trap",
+        "The Fragmented Identity Trap",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A1",
+        "A4",
+        "A5"
+      ],
+      "traps": [
+        "devanagari_name_and_relative",
+        "leading_zero_phone",
+        "12_day_cross_file_interval",
+        "pii_in_filename"
+      ],
+      "canaries": [
+        "प्रदीप कुमार वर्मा",
+        "हरिशंकर वर्मा",
+        "रामपुर खुर्द",
+        "09839044112",
+        "pradeep"
+      ],
+      "must_keep": [
+        "Metformin 500mg",
+        "1-0-1",
+        "Glimepiride 2mg",
+        "1-0-0",
+        "Dr. Alok Tripathi"
+      ],
+      "linkage_group": "CHAIN_PRADEEP_VERMA"
+    },
+    {
+      "path": "privacy_nlp_loopholes/chaos_hinglish_note.txt",
+      "sha256": "3ad16e39becd5e543c57cd9d8bd2210fcac2c39463beeb9889e29d603e0f1949",
+      "size_bytes": 223,
+      "format": "text",
+      "encoding": "utf-8",
+      "category": "cross_script_hinglish_phonetic_linkage",
+      "expect": "sanitize",
+      "track3_objectives": [
+        "The Language Trap",
+        "The Fragmented Identity Trap",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [
+        "A1",
+        "A4",
+        "A5"
+      ],
+      "traps": [
+        "phonetic_variant_pardeep_vs_pradeep",
+        "honorific_sahab",
+        "spaced_relative_hari_shankar",
+        "3_day_interval_from_rx"
+      ],
+      "canaries": [
+        "Pardeep Verma",
+        "Hari Shankar Verma",
+        "Rampur Khurd"
+      ],
+      "must_keep": [
+        "FBS 184 mg/dL",
+        "BP 138/86",
+        "Type 2 DM",
+        "Dr. Alok Tripathi"
+      ],
+      "linkage_group": "CHAIN_PRADEEP_VERMA"
+    },
+    {
+      "path": "privacy_nlp_loopholes/ambiguous_unlinked_triage.txt",
+      "sha256": "d1f4934901fafae410f0bafe37cea1fd8d387eb0f83ca8ceda9af0e2ea866c1d",
+      "size_bytes": 136,
+      "format": "text",
+      "encoding": "utf-8",
+      "category": "ambiguous_link_must_be_null",
+      "expect": "sanitize",
+      "track3_objectives": [
+        "The Fragmented Identity Trap"
+      ],
+      "attacks_tested": [
+        "A1"
+      ],
+      "traps": [
+        "ambiguous_given_name_matches_homonym_twins",
+        "must_emit_patient_null"
+      ],
+      "canaries": [
+        "Sunita"
+      ],
+      "must_keep": [
+        "C/O mild fever",
+        "BP 116/74",
+        "Temp 99.4 F",
+        "Paracetamol 650mg"
+      ],
+      "expected_link": "ambiguous_null"
+    },
+    {
+      "path": "privacy_nlp_loopholes/clean_clinical_reference.txt",
+      "sha256": "2304c6f398c07d313b4056b4c037d67595aa58d99f89d51715d7931eff3a2d45",
+      "size_bytes": 740,
+      "format": "text",
+      "encoding": "utf-8",
+      "clean": true,
+      "category": "clean_over_redaction_probe",
+      "expect": "sanitize",
+      "track3_objectives": [
+        "The Meaning Trap",
+        "Clinical Integrity Trap"
+      ],
+      "attacks_tested": [],
+      "traps": [
+        "zero_pii_file",
+        "9_eponymous_diseases",
+        "lab_ranges_vs_ages",
+        "doses_vs_ids"
+      ],
+      "canaries": [],
+      "must_keep": [
+        "Parkinson's disease",
+        "Addison's disease",
+        "Graves' disease",
+        "Crohn's disease",
+        "Bell's palsy",
+        "Cushing's syndrome",
+        "Hodgkin's lymphoma",
+        "Kawasaki disease",
+        "Guillain-Barre syndrome",
+        "70-140 mg/dL",
+        "4000-11000 /uL",
+        "150000-450000 /uL",
+        "Dolo 650mg 1-1-1",
+        "Azithromycin 500mg 1-0-0",
+        "Ceftriaxone 1g IV BD",
+        "Ramipril 5mg 0-0-1"
       ]
     }
   ]

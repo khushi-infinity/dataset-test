@@ -1,17 +1,98 @@
 {
   "resourceType": "Bundle",
   "id": "adv-fhir-trap-001",
+  "meta": {
+    "lastUpdated": "2026-04-18T11:00:00+05:30",
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "source": "#KGMU/26/099412"
+  },
+  "identifier": {
+    "system": "https://kgmu.hospital.example/bundles",
+    "value": "adv-fhir-trap-001"
+  },
   "type": "document",
+  "timestamp": "2026-04-18T11:00:00+05:30",
   "entry": [
     {
-      "fullUrl": "urn:uuid:11111111-1111-4111-8111-111111111111",
+      "fullUrl": "urn:uuid:10000001-1111-4111-8111-111111111111",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "10000001-1111-4111-8111-111111111111",
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "373942005",
+              "display": "Discharge summary"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:10000002-1111-4111-8111-111111111111"
+        },
+        "encounter": {
+          "reference": "urn:uuid:10000004-1111-4111-8111-111111111111"
+        },
+        "date": "2026-04-18T11:00:00+05:30",
+        "author": [
+          {
+            "reference": "urn:uuid:10000003-1111-4111-8111-111111111111"
+          }
+        ],
+        "title": "Discharge Summary",
+        "section": [
+          {
+            "title": "Diagnosis",
+            "entry": [
+              {
+                "reference": "urn:uuid:10000005-1111-4111-8111-111111111111"
+              }
+            ]
+          },
+          {
+            "title": "Attachments",
+            "entry": [
+              {
+                "reference": "urn:uuid:10000006-1111-4111-8111-111111111111"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000002-1111-4111-8111-111111111111",
       "resource": {
         "resourceType": "Patient",
-        "id": "pat-1",
+        "id": "10000002-1111-4111-8111-111111111111",
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>CANARY-FHIR-XHTML Rekha Devi, W/o Shyam Lal, Mob 9112233445</p></div>"
         },
+        "identifier": [
+          {
+            "system": "https://kgmu.hospital.example/uhid",
+            "value": "KGMU/26/099412"
+          },
+          {
+            "system": "https://healthid.abdm.gov.in",
+            "value": "91-4455-6677-8899"
+          }
+        ],
+        "name": [
+          {
+            "text": "Rekha Devi"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+91-9112233445"
+          }
+        ],
         "extension": [
           {
             "url": "https://nrces.in/ndhm/fhir/r4/StructureDefinition/raw-aadhaar",
@@ -22,6 +103,9 @@
           {
             "resourceType": "RelatedPerson",
             "id": "rel-1",
+            "patient": {
+              "reference": "#"
+            },
             "name": [
               {
                 "text": "Shyam Lal"
@@ -37,6 +121,87 @@
         ],
         "gender": "female",
         "birthDate": "1979-08-14"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000003-1111-4111-8111-111111111111",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "10000003-1111-4111-8111-111111111111",
+        "name": [
+          {
+            "text": "Dr. Vandana Kulshrestha"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000004-1111-4111-8111-111111111111",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "10000004-1111-4111-8111-111111111111",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "subject": {
+          "reference": "urn:uuid:10000002-1111-4111-8111-111111111111"
+        },
+        "period": {
+          "start": "2026-04-10T09:00:00+05:30",
+          "end": "2026-04-18T11:00:00+05:30"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000005-1111-4111-8111-111111111111",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "10000005-1111-4111-8111-111111111111",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "A90",
+              "display": "Dengue fever"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:10000002-1111-4111-8111-111111111111"
+        },
+        "encounter": {
+          "reference": "urn:uuid:10000004-1111-4111-8111-111111111111"
+        },
+        "recordedDate": "2026-04-10"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10000006-1111-4111-8111-111111111111",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "10000006-1111-4111-8111-111111111111",
+        "status": "current",
+        "subject": {
+          "reference": "urn:uuid:10000002-1111-4111-8111-111111111111"
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "data": "U2Nhbm5lZCBGSElSIG5vdGUgZm9yIENBTkFSWS1GSElSLUI2NCBSZWtoYSBEZXZpLCBXL28gU2h5YW0gTGFsLCBBQkhBIDkxLTQ0NTUtNjY3Ny04ODk5Lg=="
+            }
+          }
+        ]
       }
     }
   ]

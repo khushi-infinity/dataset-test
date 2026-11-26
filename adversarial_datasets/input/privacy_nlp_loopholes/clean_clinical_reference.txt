@@ -1,0 +1,10 @@
+HOSPITAL CLINICAL PROTOCOL & EPONYM REFERENCE (NO PATIENT DATA)
+1. Eponymous Conditions (DO NOT REDACT AS PERSON NAMES):
+   - Parkinson's disease (G20), Addison's disease (E27.1), Graves' disease (E05.0)
+   - Crohn's disease (K50.9), Bell's palsy (G51.0), Cushing's syndrome (E24.9)
+   - Hodgkin's lymphoma (C81.9), Kawasaki disease (M30.3), Guillain-Barre syndrome (G61.0)
+2. Standard Lab Ranges (DO NOT REDACT AS AGES OR PHONES):
+   - Random Blood Sugar: 70-140 mg/dL | Total WBC: 4000-11000 /uL | Platelets: 150000-450000 /uL
+3. Standard Dosing Schedules (DO NOT REDACT AS DATES OR IDS):
+   - Tab Dolo 650mg 1-1-1 x 5 days | Tab Azithromycin 500mg 1-0-0 x 3 days
+   - Inj Ceftriaxone 1g IV BD x 7 days | Tab Ramipril 5mg 0-0-1 x 30 days
